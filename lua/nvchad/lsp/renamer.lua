@@ -1,13 +1,22 @@
 local lsp = vim.lsp
 local api = vim.api
 
+local function get_line_byte_from_position(position, position_encoding)
+  if vim.pos and vim.pos.lsp then
+    return vim.pos.lsp(0, position, position_encoding).col
+  end
+
+  -- Compatibility with Neovim versions predating vim.pos.lsp.
+  return lsp.util._get_line_byte_from_position(0, position, position_encoding)
+end
+
 local function get_text_at_range(range, position_encoding)
   return api.nvim_buf_get_text(
     0,
     range.start.line,
-    lsp.util._get_line_byte_from_position(0, range.start, position_encoding),
+    get_line_byte_from_position(range.start, position_encoding),
     range["end"].line,
-    lsp.util._get_line_byte_from_position(0, range["end"], position_encoding),
+    get_line_byte_from_position(range["end"], position_encoding),
     {}
   )[1]
 end
