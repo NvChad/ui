@@ -748,7 +748,28 @@ These are the default options for cmp UI
       },
  },
 <
- - To make your cmp config look like nvchad's, import nvchad.cmp module
+ - NvChad uses blink.cmp, these options style its menu
+ - To override blink options, add this in your plugins file
+
+>lua
+ {
+   "saghen/blink.cmp",
+   opts = { ... your options }
+ }
+<
+ - Using blink.cmp without NvChad? import the menu from nvchad.blink module
+
+>lua
+ require("blink.cmp").setup {
+   completion = { menu = require("nvchad.blink").menu },
+ }
+<
+ - To use nvim-cmp instead of blink.cmp, add this in your plugins file
+
+>lua
+ { import = "nvchad.cmp.lazyspec" }
+<
+ - To make your own nvim-cmp config look like nvchad's, import nvchad.cmp module
  - Merge the options with your cmp config
 
 >lua

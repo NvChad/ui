@@ -62,7 +62,7 @@
 --- Whether to enable LSP Semantic Tokens highlighting
 --- List of extras themes for other plugins not in NvChad that you want to compile
 
---- Options for stylings of nvim-cmp
+--- Options for stylings of the completion menu (blink.cmp & nvim-cmp)
 ---@class NvCmpConfig
 --- Whether to add colors to icons in nvim-cmp popup menu
 ---@field icons? boolean

@@ -52,14 +52,17 @@ if config.colorify.enabled then
   require("nvchad.colorify").run()
 end
 
-local dir = vim.fn.stdpath "data" .. "/nvnotify1"
+local dir = vim.fn.stdpath "data" .. "/nvnotify2"
 
 if not vim.uv.fs_stat(dir) then
   vim.fn.mkdir(dir, "p")
   require "nvchad.winmes" {
-    { "* Blink.cmp plugin integration has been added, will be tested for 2 months" },
+    { "* NvChad now uses blink.cmp instead of nvim-cmp" },
     { " " },
-    { '* { import = "nvchad.blink.lazyspec" } in your plugins file' },
+    { "* To keep using nvim-cmp, put this in your plugins file:" },
+    { '  { import = "nvchad.cmp.lazyspec" }' },
+    { " " },
+    { '* Remove { import = "nvchad.blink.lazyspec" }, its the default now' },
     { " " },
     { "* Discuss at https://github.com/NvChad/NvChad/discussions/3244" },
   }

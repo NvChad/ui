@@ -23,9 +23,13 @@ M.components = {
     end,
   },
 
+  label = {
+    width = { fill = true, max = ui.abbr_maxwidth },
+  },
+
   kind = {
     highlight = function(ctx)
-      return atom_styled and "comment" or ctx.kind
+      return atom_styled and "comment" or ctx.kind_hl
     end,
   },
 }
